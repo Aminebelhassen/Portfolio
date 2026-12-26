@@ -24,6 +24,16 @@
                 "glob": "**/*",
                 "input": "public",
                 "output": "/assets/"
+              },
+              {
+                "glob": "**/*",
+                "input": "legacy",
+                "output": "/"
+              },
+              {
+                "glob": "*.pdf",
+                "input": "public/CV",
+                "output": "/Portfolio/assets/CV/"
               }
             ],
             "styles": [

@@ -37,6 +37,8 @@ Le fichier est `public/profil.png`. Angular copie `public/` vers `/assets/` ; le
 2. Envoyez le projet, y compris `package-lock.json`, sur la branche `main`.
 3. Lancez `npx ng deploy --base-href=/` : `angular-cli-ghpages` publie le site compilé sur la branche `gh-pages`, à choisir dans **Settings → Pages**. Le site est servi sous `https://<username>.github.io/`, d’où `--base-href /` ; les chemins d’assets ne doivent pas commencer par `/`.
 
+L’ancienne adresse `/Portfolio/` reste servie : `legacy/` contient la redirection et `angular.json` y copie aussi les CV.
+
 Le bouton « Envoyer un message » ouvre la messagerie du visiteur.
 
 Pour vérifier la photo localement :
