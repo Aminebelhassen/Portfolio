@@ -155,9 +155,9 @@ app-cv-menu { position: relative; display: block; }
 .language-select .lang-option { position: absolute; top: calc(100% + 6px); left: -1px; width: calc(100% + 2px); border: 1px solid var(--control-line); background: var(--surface); }
 
 /* ===== 5. Accueil ===== */
-.hero { padding: 100px 0; background: radial-gradient(ellipse at 20% 40%, #16365f 0, transparent 45%), var(--night); color: #fff; }
-.hero-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 76px; align-items: center; }
-.portrait-wrap { position: relative; width: 300px; max-width: 100%; margin: auto; }
+.hero { padding: clamp(40px, 8vh, 80px) 0; background: radial-gradient(ellipse at 20% 40%, #16365f 0, transparent 45%), var(--night); color: #fff; }
+.hero-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 76px; align-items: start; }
+.portrait-wrap { position: relative; width: 300px; max-width: 100%; margin: 18px auto 0; }
 .portrait { aspect-ratio: 1; padding: 6px; border-radius: 50%; background: linear-gradient(140deg, #5fe5eb, #2875ec 75%); box-shadow: 0 0 0 10px rgba(95, 197, 238, .08); }
 .portrait-inner { position: relative; height: 100%; overflow: hidden; border: 5px solid var(--night); border-radius: 50%; background: #a9c9d9; }
 .portrait-inner img { width: 100%; height: 100%; object-fit: cover; }
@@ -165,13 +165,13 @@ app-cv-menu { position: relative; display: block; }
 .availability { position: absolute; right: 0; bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px; background: #fff; color: #17734e; box-shadow: 0 8px 22px rgba(4, 12, 28, .3); font-size: .82rem; font-weight: 700; }
 .availability span { width: 8px; height: 8px; border-radius: 50%; background: #2bbd82; }
 
-.hero-kicker { display: inline-flex; align-items: center; margin-bottom: 18px; padding: 6px 15px; border: 1px solid rgba(88, 198, 236, .35); border-radius: 999px; background: rgba(53, 184, 237, .08); color: #6adbf1; font-size: .95rem; font-weight: 600; }
+.hero-kicker { display: inline-flex; align-items: center; margin-bottom: 14px; padding: 5px 14px; border: 1px solid rgba(88, 198, 236, .35); border-radius: 999px; background: rgba(53, 184, 237, .08); color: #6adbf1; font-size: .88rem; font-weight: 600; }
 .hero-kicker::before { content: ""; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: currentColor; }
-.hero h1 { margin-bottom: 12px; font-size: clamp(2.4rem, 5.4vw, 3.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
-.gradient-text { display: inline-block; padding-bottom: .06em; background: linear-gradient(90deg, #5b9bff, #4bd9ee); background-clip: text; -webkit-background-clip: text; color: transparent; }
-.hero-title { margin-bottom: 16px; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; }
-.hero-description { max-width: 580px; margin-bottom: 24px; color: #bdccdf; }
-.contact-line { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 32px; color: #c7d6e8; font-size: .9rem; }
+.hero h1 { margin-bottom: 8px; font-size: clamp(2.3rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+.gradient-text { display: block; width: fit-content; padding-bottom: .06em; background: linear-gradient(90deg, #5b9bff, #4bd9ee); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.hero-title { margin-bottom: 10px; font-size: clamp(1.05rem, 2vw, 1.22rem); font-weight: 600; }
+.hero-description { max-width: 620px; margin-bottom: 18px; color: #bdccdf; font-size: .95rem; line-height: 1.6; }
+.contact-line { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 24px; color: #c7d6e8; font-size: .9rem; }
 .contact-line > * { display: inline-flex; align-items: center; gap: 8px; }
 .contact-line .icon { width: 17px; height: 17px; color: #68d8ee; }
 .contact-line a:hover { color: #fff; }
@@ -253,10 +253,10 @@ a.contact-card:hover { border-color: var(--accent); }
   section { padding: 72px 0; }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-card { flex-basis: calc((100% - 20px) / 2); }
-  .hero { padding: 64px 0 72px; }
+  .hero { padding: 48px 0 56px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; text-align: center; }
-  .portrait-wrap { width: 230px; }
-  .hero-description { margin-inline: auto; }
+  .portrait-wrap { width: 230px; margin-top: 0; }
+  .hero-description, .gradient-text { margin-inline: auto; }
   .hero .buttons, .contact-line { justify-content: center; }
 }
 
