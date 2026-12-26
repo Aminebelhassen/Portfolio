@@ -5,7 +5,7 @@
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
-    "build:pages": "ng build --configuration production --base-href /Portfolio/ && node scripts/copy-404.mjs"
+    "build:pages": "ng build --configuration production --base-href / && node scripts/copy-404.mjs"
   },
   "dependencies": {
     "@angular/common": "^19.2.0",

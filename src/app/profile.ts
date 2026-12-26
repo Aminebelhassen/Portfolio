@@ -10,7 +10,7 @@ export const PROFILE = {
   github: 'https://github.com/Aminebelhassen',
   // Mettre true une fois academic-projects.component.ts rempli : la section et son lien réapparaissent.
   showAcademicProjects: false,
-  // Fichiers de public/CV : respecter la casse, sans "/" au début (base-href /Portfolio/).
+  // Fichiers de public/CV : respecter la casse, sans "/" au début.
   cvFr: 'assets/CV/CV_Amine_FR.pdf',
   cvEn: 'assets/CV/CV_Amine_EN.pdf'
 };
