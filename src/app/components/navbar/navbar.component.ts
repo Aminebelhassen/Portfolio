@@ -2,7 +2,7 @@ import { Component, HostListener, inject } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { I18nService } from '../../i18n/i18n.service';
 import { CvMenuComponent } from '../cv-menu/cv-menu.component';
-import { ACADEMIC_PROJECTS, PROJECTS } from '../../projects.data';
+import { PROFILE } from '../../profile';
 
 @Component({
   selector: 'app-navbar',
@@ -12,8 +12,7 @@ import { ACADEMIC_PROJECTS, PROJECTS } from '../../projects.data';
 })
 export class NavbarComponent {
   readonly i18n = inject(I18nService);
-  readonly hasProjects = PROJECTS.length > 0;
-  readonly hasAcademicProjects = ACADEMIC_PROJECTS.length > 0;
+  readonly showAcademicProjects = PROFILE.showAcademicProjects;
   isDark = true;
   menuOpen = false;
   langOpen = false;

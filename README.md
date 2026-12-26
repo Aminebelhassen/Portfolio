@@ -1,6 +1,6 @@
 ﻿# Portfolio Angular
 
-Portfolio bilingue FR/EN en Angular standalone et CSS natif. Les informations communes (nom, contacts, CV, badge de l’accueil `experienceBadge`) sont dans `src/app/profile.ts` ; le contenu de chaque section est dans le fichier `.component.ts` correspondant de `src/app/components/`. Les projets se renseignent dans `src/app/projects.data.ts` : une section Projets vide reste masquée. Les CV sont dans `public/CV`. Les styles partagés sont dans `src/styles.css`.
+Portfolio bilingue FR/EN en Angular standalone et CSS natif. Les informations communes (nom, contacts, CV) sont dans `src/app/profile.ts` ; la durée d’expérience est calculée dans `src/app/experience-duration.ts` ; le contenu de chaque section est dans le fichier `.component.ts` correspondant de `src/app/components/`. Recherchez `[A completer]` pour renseigner les informations manquantes. Les CV sont dans `public/CV`. Les styles partagés sont dans `src/styles.css`.
 
 ## Lancer en local
 

@@ -1,8 +1,5 @@
 // Informations partagées par l'accueil, la navigation, le contact et le pied de page.
 export const PROFILE = {
-  // Badge au-dessus du nom : écrire ici la durée d'expérience. Masqué tant qu'il est vide.
-  experienceBadge: '',
-
   firstName: 'Mohamed Amine',
   lastName: 'Belhassen',
   title: 'Testeur QA | Expérience en développement Full Stack',
@@ -11,7 +8,14 @@ export const PROFILE = {
   email: 'belhssanamin@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mohamed-amine-belhassen-7755452a4/',
   github: 'https://github.com/Aminebelhassen',
+  // Mettre true une fois academic-projects.component.ts rempli : la section et son lien réapparaissent.
+  showAcademicProjects: false,
   // Fichiers de public/CV : respecter la casse, sans "/" au début (base-href /Portfolio/).
   cvFr: 'assets/CV/CV_Amine_FR.pdf',
   cvEn: 'assets/CV/CV_Amine_EN.pdf'
 };
+
+/** Renvoie null tant que l'adresse n'est pas renseignée : le lien reste alors inactif. */
+export function activeUrl(url: string): string | null {
+  return url && !url.startsWith('[') ? url : null;
+}

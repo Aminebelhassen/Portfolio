@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { I18nService } from '../../i18n/i18n.service';
+import { experienceDuration } from '../../experience-duration';
 
 interface Experience {
   icon: string;
@@ -8,11 +9,10 @@ interface Experience {
   company: string;
   location: string;
   dates: string;
-  // Facultatifs : non affichés s'ils sont absents.
-  team?: string;
+  // Absente pour le poste actuel : calculée automatiquement.
   duration?: string;
   description?: string;
-  responsibilities: { title?: string; items: string[] }[];
+  responsibilities: { title: string; items: string[] }[];
   technologies: string[];
 }
 
@@ -23,11 +23,12 @@ interface Experience {
 })
 export class ExperienceComponent {
   readonly i18n = inject(I18nService);
+  readonly experienceDuration = experienceDuration;
 
   // Du plus récent au plus ancien. Couleurs : blue, purple, green, orange, cyan, pink.
   readonly experiences: Experience[] = [
     {
-      icon: 'check',
+      icon: 'code',
       color: 'blue',
       role: 'Développeur Full Stack & QA',
       company: 'Mosofty',
@@ -57,16 +58,18 @@ export class ExperienceComponent {
       technologies: ['Postman', 'JUnit', 'Jasmine', 'Playwright', 'Kali Linux', 'OWASP ZAP', 'Semgrep', 'Gitleaks', 'Lighthouse', 'Angular', 'Spring Boot', 'GitLab', 'Jenkins']
     },
     {
-      icon: 'code',
+      icon: 'briefcase',
       color: 'purple',
       role: 'Stagiaire Développeur CRM',
       company: 'Mosofty',
       location: 'Tunis',
       dates: 'Février 2026 – Mai 2026',
+      duration: '4 mois',
+      description: 'Participation à une plateforme CRM en microservices (Angular, Spring Boot, Flask) intégrant IA, BI et DevOps',
       responsibilities: [
         {
+          title: 'Responsabilités clés',
           items: [
-            'Participation à une plateforme CRM en microservices (Angular, Spring Boot, Flask) intégrant IA, BI et DevOps',
             'Extraction des données de CV (OCR, LLM, API Flask), avec modification et suppression depuis l’interface Angular',
             'Mise en forme automatique des CV au modèle de la société, avec logo et masquage des coordonnées',
             'Matching et scoring des candidats par pipeline RAG (Qdrant, Elasticsearch)',

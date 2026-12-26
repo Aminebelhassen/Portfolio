@@ -13,7 +13,7 @@
       </div>
 
       <div class="hero-content">
-        @if (profile.experienceBadge) { <span class="hero-kicker">{{ i18n.t(profile.experienceBadge) }}</span> }
+        <span class="hero-kicker">{{ experienceDuration(i18n.lang(), internshipMonths) }} {{ i18n.t('d’expérience') }}</span>
         <h1>{{ profile.firstName }} <span class="gradient-text">{{ profile.lastName }}</span></h1>
         <p class="hero-title">{{ i18n.t(profile.title) }}</p>
         <p class="hero-description">{{ i18n.t(profile.description) }}</p>
@@ -28,7 +28,7 @@
         <div class="buttons">
           <a class="button button-primary" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{ i18n.t('Me contacter') }}</a>
           <app-cv-menu />
-          @if (hasProjects) { <a class="button button-outline" href="#projets"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>{{ i18n.t('Voir mes projets') }}</a> }
+          <a class="button button-outline" href="#projets"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>{{ i18n.t('Voir mes projets') }}</a>
         </div>
       </div>
     </div>

@@ -14,15 +14,9 @@ export class EducationComponent {
     { color: 'purple', title: 'Baccalauréat en Économie et Gestion', school: 'Lycée Mustapha Kamel, Le Bardo', year: '2021 – 2022' }
   ];
 
-  // percent (0 à 100) est facultatif : la barre de niveau n'apparaît que s'il est renseigné.
-  readonly languages: { name: string; level: string; percent?: number }[] = [
+  readonly languages = [
     { name: 'Arabe', level: 'langue maternelle' },
     { name: 'Français', level: 'courant' },
     { name: 'Anglais', level: 'A2' }
-  ];
-
-  readonly interests = [
-    { name: 'Boxe anglaise', detail: 'champion (2019)' },
-    { name: 'Street Workout', detail: '3e place, Tunisian Street Workout Association (2020)' }
   ];
 }

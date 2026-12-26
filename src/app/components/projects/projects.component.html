@@ -1,5 +1,4 @@
-<!-- Le contenu se modifie dans src/app/projects.data.ts. -->
-@if (projects.length) {
+<!-- Le contenu se modifie dans projects.component.ts. -->
 <section class="section-alt" id="projets">
   <div class="container">
     <div class="section-head reveal">
@@ -19,13 +18,8 @@
           </div>
           <p class="project-description">{{ i18n.t(project.description) }}</p>
           <div class="tags">@for (tech of project.technologies; track $index) { <span class="tag">{{ tech }}</span> }</div>
-          <div class="project-links">
-            @if (project.demo) { <a [href]="project.demo" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>{{ i18n.t('Démo') }}</a> }
-            @if (project.github) { <a [href]="project.github" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a> }
-          </div>
         </article>
       }
     </div>
   </div>
 </section>
-}
