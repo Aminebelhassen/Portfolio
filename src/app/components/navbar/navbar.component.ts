@@ -1,7 +1,8 @@
 import { Component, HostListener, inject } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { I18nService } from '../../i18n/i18n.service';
-import { PROFILE, activeUrl } from '../../profile';
+import { PROFILE } from '../../profile';
+import { ACADEMIC_PROJECTS, PROJECTS } from '../../projects.data';
 
 @Component({
   selector: 'app-navbar',
@@ -11,14 +12,16 @@ import { PROFILE, activeUrl } from '../../profile';
 })
 export class NavbarComponent {
   readonly i18n = inject(I18nService);
-  readonly cvUrl = PROFILE.cvUrl;
-  readonly cvHref = activeUrl(PROFILE.cvUrl);
+  readonly profile = PROFILE;
+  readonly hasProjects = PROJECTS.length > 0;
+  readonly hasAcademicProjects = ACADEMIC_PROJECTS.length > 0;
   isDark = true;
   menuOpen = false;
   langOpen = false;
 
   constructor() {
-    this.isDark = localStorage.getItem('theme') !== 'light';
+    // Le stockage peut être indisponible en navigation privée ou restrictive.
+    try { this.isDark = localStorage.getItem('theme') !== 'light'; } catch { /* sombre par défaut */ }
     this.applyTheme();
   }
 
@@ -27,7 +30,7 @@ export class NavbarComponent {
   }
 
   flag(lang: 'fr' | 'en'): string {
-    return `https://flagcdn.com/w40/${lang === 'en' ? 'gb' : 'fr'}.png`;
+    return `assets/flag-${lang}.png`;
   }
 
   toggleLang(event: Event): void {
@@ -52,7 +55,7 @@ export class NavbarComponent {
 
   toggleTheme(): void {
     this.isDark = !this.isDark;
-    localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
+    try { localStorage.setItem('theme', this.isDark ? 'dark' : 'light'); } catch { /* choix valable pour la session */ }
     this.applyTheme();
   }
 

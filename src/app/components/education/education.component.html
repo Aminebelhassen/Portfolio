@@ -4,7 +4,7 @@
     <div class="section-head reveal">
       <span class="eyebrow">{{ i18n.t('Apprentissage') }}</span>
       <h2>{{ i18n.t('Formation') }}</h2>
-      <p>{{ i18n.t('Mes diplômes et les langues que je pratique.') }}</p>
+      <p>{{ i18n.t('Mes diplômes, mes langues et mes centres d’intérêt.') }}</p>
     </div>
 
     <div class="grid-2">
@@ -13,25 +13,39 @@
           <div class="square" [class]="degree.color"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></div>
           <div>
             <h3>{{ i18n.t(degree.title) }}</h3>
-            <p>{{ i18n.t('Établissement :') }} {{ degree.school }}</p>
-            <p>{{ i18n.t('Année :') }} {{ degree.year }}</p>
+            <p>{{ i18n.t('Établissement :') }} {{ i18n.t(degree.school) }}</p>
+            <p>{{ i18n.t('Période :') }} {{ degree.year }}</p>
           </div>
         </article>
       }
     </div>
 
-    <div class="card languages reveal">
-      <div class="block-title">
-        <div class="square cyan"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
-        <h3>{{ i18n.t('Langues') }}</h3>
+    <div class="grid-2 extras">
+      <div class="card reveal">
+        <div class="block-title">
+          <div class="square cyan"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+          <h3>{{ i18n.t('Langues') }}</h3>
+        </div>
+        <div class="detail-list">
+          @for (language of languages; track $index) {
+            <div>
+              <div class="detail-label"><strong>{{ i18n.t(language.name) }}</strong><span>{{ i18n.t(language.level) }}</span></div>
+              @if (language.percent) { <div class="level-bar" aria-hidden="true"><span [style.width.%]="language.percent"></span></div> }
+            </div>
+          }
+        </div>
       </div>
-      <div class="language-list">
-        @for (language of languages; track $index) {
-          <div>
-            <div class="language-label"><strong>{{ i18n.t(language.name) }}</strong><span>{{ i18n.t('Niveau :') }} {{ i18n.t(language.level) }}</span></div>
-            <div class="level-bar" aria-hidden="true"><span [style.width.%]="language.percent"></span></div>
-          </div>
-        }
+
+      <div class="card reveal">
+        <div class="block-title">
+          <div class="square orange"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></div>
+          <h3>{{ i18n.t('Centres d’intérêt') }}</h3>
+        </div>
+        <div class="detail-list">
+          @for (interest of interests; track $index) {
+            <div class="detail-label"><strong>{{ i18n.t(interest.name) }}</strong><span>{{ i18n.t(interest.detail) }}</span></div>
+          }
+        </div>
       </div>
     </div>
   </div>

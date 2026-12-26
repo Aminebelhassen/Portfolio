@@ -7,25 +7,27 @@
       <p>{{ i18n.t('Les certifications qui complètent mon parcours.') }}</p>
     </div>
 
-    <div class="grid-3">
+    <div class="grid-2 certs">
       @for (cert of certifications; track $index) {
         <article class="card info-card reveal">
           <div class="square" [class]="cert.color"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></div>
           <div>
             <h3>{{ i18n.t(cert.title) }}</h3>
-            <p>{{ i18n.t('Organisme :') }} {{ cert.issuer }}</p>
-            <p>{{ i18n.t('Année :') }} {{ cert.year }}</p>
+            @if (cert.issuer) { <p>{{ i18n.t('Organisme :') }} {{ cert.issuer }}</p> }
+            @if (cert.year) { <p>{{ i18n.t('Année :') }} {{ cert.year }}</p> }
           </div>
         </article>
       }
     </div>
 
-    <div class="card info-card learning reveal">
-      <div class="square green"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
-      <div>
-        <h3>{{ i18n.t('Formation continue') }}</h3>
-        <p>{{ i18n.t(continuousLearning) }}</p>
+    @if (continuousLearning) {
+      <div class="card info-card learning reveal">
+        <div class="square green"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
+        <div>
+          <h3>{{ i18n.t('Formation continue') }}</h3>
+          <p>{{ i18n.t(continuousLearning) }}</p>
+        </div>
       </div>
-    </div>
+    }
   </div>
 </section>

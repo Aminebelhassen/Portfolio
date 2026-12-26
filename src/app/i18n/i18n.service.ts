@@ -23,7 +23,7 @@ export class I18nService {
 
   private updateDocument(): void {
     document.documentElement.lang = this.lang();
-    document.title = this.lang() === 'en' ? 'Portfolio | Full-Stack Developer & QA Engineer' : 'Portfolio | Développeur Full-Stack & QA Engineer';
+    document.title = this.lang() === 'en' ? 'Mohamed Amine Belhassen | QA Tester' : 'Mohamed Amine Belhassen | Testeur QA';
   }
 }
 

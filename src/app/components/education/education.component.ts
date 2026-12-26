@@ -10,14 +10,19 @@ export class EducationComponent {
   readonly i18n = inject(I18nService);
 
   readonly degrees = [
-    { color: 'blue', title: '[A completer]', school: '[A completer]', year: '[A completer]' },
-    { color: 'purple', title: '[A completer]', school: '[A completer]', year: '[A completer]' }
+    { color: 'blue', title: 'Licence en Informatique de Gestion, spécialité Business Intelligence', school: 'FSEG Nabeul', year: '2022 – 2026' },
+    { color: 'purple', title: 'Baccalauréat en Économie et Gestion', school: 'Lycée Mustapha Kamel, Le Bardo', year: '2021 – 2022' }
   ];
 
-  // percent règle la barre de niveau (0 à 100) : elle reste vide tant qu'il vaut 0.
-  readonly languages = [
-    { name: '[A completer]', level: '[A completer]', percent: 0 },
-    { name: '[A completer]', level: '[A completer]', percent: 0 },
-    { name: '[A completer]', level: '[A completer]', percent: 0 }
+  // percent (0 à 100) est facultatif : la barre de niveau n'apparaît que s'il est renseigné.
+  readonly languages: { name: string; level: string; percent?: number }[] = [
+    { name: 'Arabe', level: 'langue maternelle' },
+    { name: 'Français', level: 'courant' },
+    { name: 'Anglais', level: 'A2' }
+  ];
+
+  readonly interests = [
+    { name: 'Boxe anglaise', detail: 'champion (2019)' },
+    { name: 'Street Workout', detail: '3e place, Tunisian Street Workout Association (2020)' }
   ];
 }

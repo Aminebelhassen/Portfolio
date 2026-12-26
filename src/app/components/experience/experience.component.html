@@ -19,19 +19,23 @@
               </div>
               <div class="period">
                 <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>{{ i18n.t('Dates :') }} {{ i18n.t(job.dates) }}</span>
-                <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>{{ i18n.t('Durée :') }} {{ i18n.t(job.duration) }}</span>
+                @if (job.duration) { <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>{{ i18n.t('Durée :') }} {{ i18n.t(job.duration) }}</span> }
               </div>
             </div>
             <div class="meta">
               <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ i18n.t('Lieu :') }} {{ i18n.t(job.location) }}</span>
-              <span><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>{{ i18n.t('Équipe :') }} {{ i18n.t(job.team) }}</span>
+              @if (job.team) { <span><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>{{ i18n.t('Équipe :') }} {{ i18n.t(job.team) }}</span> }
             </div>
             <details>
               <summary>{{ i18n.t('Voir les détails') }}<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-              <h4>{{ i18n.t('Description') }}</h4>
-              <p>{{ i18n.t(job.description) }}</p>
-              <h4>{{ i18n.t('Responsabilités clés') }}</h4>
-              <ul>@for (item of job.responsibilities; track $index) { <li>{{ i18n.t(item) }}</li> }</ul>
+              @if (job.description) {
+                <h4>{{ i18n.t('Description') }}</h4>
+                <p>{{ i18n.t(job.description) }}</p>
+              }
+              @for (group of job.responsibilities; track $index) {
+                <h4>{{ i18n.t(group.title ?? 'Responsabilités clés') }}</h4>
+                <ul>@for (item of group.items; track $index) { <li>{{ i18n.t(item) }}</li> }</ul>
+              }
               <h4>{{ i18n.t('Technologies') }}</h4>
               <div class="tags">@for (tech of job.technologies; track $index) { <span class="tag">{{ tech }}</span> }</div>
             </details>

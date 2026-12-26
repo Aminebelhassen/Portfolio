@@ -10,13 +10,14 @@ export class SkillsComponent {
   readonly i18n = inject(I18nService);
 
   readonly categories = [
-    { icon: 'code', color: 'blue', title: 'Langages de programmation', skills: ['[A completer]'] },
-    { icon: 'layers', color: 'purple', title: 'Frameworks', skills: ['[A completer]'] },
-    { icon: 'database', color: 'green', title: 'Bases de données', skills: ['[A completer]'] },
-    { icon: 'refresh', color: 'orange', title: 'CI/CD & DevOps', skills: ['[A completer]'] },
-    { icon: 'cloud', color: 'cyan', title: 'Cloud & Infrastructure', skills: ['[A completer]'] },
-    { icon: 'check', color: 'pink', title: 'QA & Testing', skills: ['[A completer]'] }
+    { icon: 'clipboard', color: 'blue', title: 'Tests', skills: ['Postman', 'Playwright', 'JUnit', 'Jasmine', 'Lighthouse'] },
+    { icon: 'check', color: 'pink', title: 'Sécurité', skills: ['Kali Linux', 'OWASP ZAP', 'Semgrep', 'Gitleaks'] },
+    { icon: 'code', color: 'purple', title: 'Développement', skills: ['Java', 'Python', 'Spring Boot', 'Flask', 'Angular'] },
+    { icon: 'layers', color: 'cyan', title: 'Architecture', skills: ['Microservices', 'MVC', 'SOLID'] },
+    { icon: 'database', color: 'green', title: 'IA et données', skills: ['LLM', 'RAG', 'OCR', 'API OpenAI', 'Power BI', 'Pandas', 'ETL'] },
+    { icon: 'refresh', color: 'orange', title: 'DevOps et outils', skills: ['Docker', 'Jenkins', 'Kafka', 'GitLab', 'Swagger', 'Jira', 'VS Code', 'IntelliJ', 'PyCharm'] }
   ];
 
-  readonly otherSkills = ['[A completer]', '[A completer]', '[A completer]'];
+  // Bloc « Également compétent en », masqué tant que la liste est vide.
+  readonly otherSkills: string[] = [];
 }

@@ -7,11 +7,11 @@
       <a href="#experience">{{ i18n.t('Expérience') }}</a>
       <a href="#formation">{{ i18n.t('Formation') }}</a>
       <a href="#certifications">{{ i18n.t('Certifications') }}</a>
-      <a href="#projets">{{ i18n.t('Projets') }}</a>
-      <a href="#projets-academiques">{{ i18n.t('Projets Académiques') }}</a>
+      @if (hasProjects) { <a href="#projets">{{ i18n.t('Projets') }}</a> }
+      @if (hasAcademicProjects) { <a href="#projets-academiques">{{ i18n.t('Projets Académiques') }}</a> }
       <a href="#competences">{{ i18n.t('Compétences') }}</a>
       <a href="#contact">{{ i18n.t('Contact') }}</a>
-      <a class="nav-cta" [attr.href]="cvHref" [attr.aria-disabled]="cvHref ? null : true" [attr.title]="cvHref ? null : cvUrl" target="_blank">CV</a>
+      <a class="nav-cta" [href]="i18n.lang() === 'fr' ? profile.cvFr : profile.cvEn" target="_blank" rel="noopener">CV</a>
       <button type="button" class="theme-toggle" (click)="toggleTheme()"
         [attr.aria-label]="i18n.t(isDark ? 'Activer le thème clair' : 'Activer le thème sombre')">
         {{ isDark ? '☀️' : '🌙' }}

@@ -12,10 +12,6 @@
         <div class="square blue"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
         <div><strong>{{ i18n.t('Email') }}</strong><span>{{ profile.email }}</span></div>
       </a>
-      <a class="card contact-card" [href]="'tel:' + profile.phone.replaceAll(' ', '')">
-        <div class="square green"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
-        <div><strong>{{ i18n.t('Téléphone') }}</strong><span>{{ profile.phone }}</span></div>
-      </a>
       <div class="card contact-card">
         <div class="square orange"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></div>
         <div><strong>{{ i18n.t('Localisation') }}</strong><span>{{ i18n.t(profile.location) }}</span></div>
@@ -35,7 +31,8 @@
       <p>{{ i18n.t('Écrivez-moi pour en discuter.') }}</p>
       <div class="buttons">
         <a class="button button-primary" [href]="'mailto:' + profile.email"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>{{ i18n.t('Envoyer un message') }}</a>
-        <a class="button button-outline" download [attr.href]="cvHref" [attr.aria-disabled]="cvHref ? null : true" [attr.title]="cvHref ? null : profile.cvUrl"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>{{ i18n.t('Télécharger CV') }}</a>
+        <a class="button button-outline" [href]="profile.cvFr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>CV Français</a>
+        <a class="button button-outline" [href]="profile.cvEn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>CV English</a>
       </div>
     </div>
   </div>

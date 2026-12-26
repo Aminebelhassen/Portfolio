@@ -1,6 +1,6 @@
 ﻿# Portfolio Angular
 
-Portfolio bilingue FR/EN en Angular standalone et CSS natif. Les informations communes (nom, contacts, CV, badge de l’accueil `experienceBadge`) sont dans `src/app/profile.ts` ; le contenu de chaque section est dans le fichier `.component.ts` correspondant de `src/app/components/`. Recherchez `[A completer]` pour renseigner les informations manquantes. Les styles partagés sont dans `src/styles.css`.
+Portfolio bilingue FR/EN en Angular standalone et CSS natif. Les informations communes (nom, contacts, CV, badge de l’accueil `experienceBadge`) sont dans `src/app/profile.ts` ; le contenu de chaque section est dans le fichier `.component.ts` correspondant de `src/app/components/`. Les projets se renseignent dans `src/app/projects.data.ts` : une section Projets vide reste masquée. Les CV sont dans `public/CV`. Les styles partagés sont dans `src/styles.css`.
 
 ## Lancer en local
 
@@ -14,7 +14,7 @@ npx ng serve
 Ouvrez l’adresse locale indiquée par Angular. La compilation de production utilise :
 
 ```bash
-npx ng build --configuration production --base-href /
+npx ng build --configuration production --base-href /portfolio/
 ```
 
 `npm run build:pages` lance cette compilation puis copie `index.html` vers `404.html` dans `dist/portfolio/browser`. La page utilise des ancres et ne nécessite pas de routeur.
@@ -33,12 +33,12 @@ Le fichier est `public/profil.png`. Angular copie `public/` vers `/assets/` ; le
 
 ## Déployer sur GitHub Pages
 
-1. Créez un dépôt public nommé exactement `<username>.github.io`, en remplaçant `<username>` par votre identifiant GitHub.
+1. Créez un dépôt public nommé exactement `portfolio`.
 2. Envoyez le projet, y compris `package-lock.json`, sur la branche `main`.
 3. Dans **Settings → Pages → Build and deployment**, choisissez **GitHub Actions** comme source.
-4. Chaque push sur `main` lance `.github/workflows/deploy.yml`. Vérifiez son résultat dans **Actions**. Le site utilisateur est servi à la racine, d’où `--base-href /`.
+4. Chaque push sur `main` lance `.github/workflows/deploy.yml`. Vérifiez son résultat dans **Actions**. Le site est servi sous `https://<username>.github.io/portfolio/`, d’où `--base-href /portfolio/` ; les chemins d’assets ne doivent pas commencer par `/`.
 
-Les liens non renseignés restent inactifs tant que leur adresse vaut `[A completer]`. Le bouton « Envoyer un message » ouvre la messagerie du visiteur.
+Le bouton « Envoyer un message » ouvre la messagerie du visiteur.
 
 Pour vérifier la photo localement :
 

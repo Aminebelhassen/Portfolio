@@ -57,7 +57,6 @@ body.dark-theme {
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 Inter, Arial, sans-serif; }
 a { color: inherit; text-decoration: none; }
-a[aria-disabled] { cursor: not-allowed; }
 button { font: inherit; cursor: pointer; }
 img, svg { display: block; }
 h1, h2, h3, h4, p { margin: 0; }
@@ -106,7 +105,7 @@ section { padding: 92px 0; }
 .button-primary { background: var(--sky); border-color: var(--sky); color: #08213a; }
 .button-primary:hover { background: #7dd3fc; }
 .button-outline { border-color: #7189a5; color: #fff; }
-.button-outline[href]:hover { background: rgba(255, 255, 255, .08); }
+.button-outline:hover { background: rgba(255, 255, 255, .08); }
 
 /* ===== 4. Navigation ===== */
 .header { position: sticky; top: 0; z-index: 20; background: var(--header-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
@@ -146,7 +145,7 @@ section { padding: 92px 0; }
 .hero h1 { margin-bottom: 12px; font-size: clamp(2.4rem, 5.4vw, 3.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
 .gradient-text { display: inline-block; padding-bottom: .06em; background: linear-gradient(90deg, #5b9bff, #4bd9ee); background-clip: text; -webkit-background-clip: text; color: transparent; }
 .hero-title { margin-bottom: 16px; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; }
-.hero-description { max-width: 580px; margin-bottom: 24px; color: #bdccdf; }
+.hero-description { max-width: 640px; margin-bottom: 24px; color: #bdccdf; }
 .contact-line { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 32px; color: #c7d6e8; font-size: .9rem; }
 .contact-line > * { display: inline-flex; align-items: center; gap: 8px; }
 .contact-line .icon { width: 17px; height: 17px; color: #68d8ee; }
@@ -174,10 +173,11 @@ section { padding: 92px 0; }
 .experience ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: .9rem; }
 
 /* ===== 7. Formation et certifications ===== */
-.languages, .learning { margin-top: 20px; }
-.language-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; margin-top: 20px; }
-.language-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: .9rem; }
-.language-label span { color: var(--muted); font-size: .84rem; }
+.extras, .learning { margin-top: 20px; }
+.certs .info-card { align-items: center; }
+.detail-list { display: grid; gap: 12px; margin-top: 18px; }
+.detail-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: .9rem; }
+.detail-label span { color: var(--muted); font-size: .84rem; }
 .level-bar { height: 7px; margin-top: 8px; overflow: hidden; border-radius: 99px; background: var(--line); }
 .level-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2563eb, #38bdf8); }
 
@@ -186,8 +186,7 @@ section { padding: 92px 0; }
 .project .project-description { margin: 16px 0; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: auto; padding-top: 20px; font-size: .86rem; font-weight: 700; }
 .project-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); }
-.project-links a[href]:hover { text-decoration: underline; }
-.project-links a:not([href]) { color: var(--muted); font-weight: 500; }
+.project-links a:hover { text-decoration: underline; }
 .project-links .icon { width: 16px; height: 16px; }
 
 /* ===== 9. Compétences ===== */
@@ -242,7 +241,7 @@ a.contact-card:hover { border-color: var(--accent); }
 @media (max-width: 620px) {
   .container, .nav.container { width: calc(100% - 32px); }
   .section-head { margin-bottom: 34px; }
-  .grid-2, .grid-3, .language-list { grid-template-columns: minmax(0, 1fr); }
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .contact-card { flex-basis: 100%; }
   .card { padding: 20px; }
   .button { width: 100%; }
