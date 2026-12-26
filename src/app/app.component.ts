@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy } from '@angular/core';
+import { CodeBackgroundComponent } from './components/code-background/code-background.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { ExperienceComponent } from './components/experience/experience.component';
@@ -13,7 +14,7 @@ import { FooterComponent } from './components/footer/footer.component';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NavbarComponent, HeroComponent, ExperienceComponent, EducationComponent, CertificationsComponent, ProjectsComponent, AcademicProjectsComponent, SkillsComponent, ContactComponent, FooterComponent],
+  imports: [CodeBackgroundComponent, NavbarComponent, HeroComponent, ExperienceComponent, EducationComponent, CertificationsComponent, ProjectsComponent, AcademicProjectsComponent, SkillsComponent, ContactComponent, FooterComponent],
   templateUrl: './app.component.html'
 })
 export class AppComponent implements AfterViewInit, OnDestroy {

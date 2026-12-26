@@ -74,6 +74,11 @@ section { padding: 92px 0; }
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
+/* Symboles animés : au-dessus du fond des sections, mais derrière leur contenu,
+   qui est positionné et vient après lui dans la page. */
+.code-background { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; opacity: .35; pointer-events: none; }
+main .container, .footer .container { position: relative; }
+
 /* ===== 3. Éléments partagés ===== */
 .section-head { max-width: 660px; margin: 0 auto 48px; text-align: center; }
 .eyebrow { display: block; margin-bottom: 8px; color: var(--accent); font-size: .85rem; font-weight: 700; }
@@ -132,13 +137,13 @@ app-cv-menu { position: relative; display: block; }
 .menu-toggle:hover { background: var(--control-hover); }
 
 /* Interrupteur clair / sombre : le rond glisse d'un côté à l'autre. */
-.theme-toggle { position: relative; flex: none; width: 116px; height: 34px; padding: 0; border: 1px solid var(--control-line); border-radius: 999px; background: #e2e6ed; color: #1a2537; transition: background .3s, color .3s; }
+.theme-toggle { position: relative; flex: none; width: 116px; height: 34px; padding: 0; border: 1px solid var(--sky); border-radius: 999px; background: #e6f4fd; color: var(--night); transition: background .3s, color .3s; }
 .theme-thumb { position: absolute; top: 3px; left: 3px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #10192a; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); transform: translateX(82px); transition: transform .3s ease; }
 .theme-thumb .icon { grid-area: 1 / 1; width: 17px; height: 17px; transition: opacity .3s; }
 .theme-label { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; width: 82px; font-size: .66rem; font-weight: 700; letter-spacing: .01em; white-space: nowrap; transition: opacity .3s; }
 .theme-label.day { left: 2px; }
 .theme-label.night { right: 2px; }
-.theme-toggle[aria-checked="true"] { background: #000; color: #fff; }
+.theme-toggle[aria-checked="true"] { background: #1a3155; color: #fff; }
 .theme-toggle[aria-checked="true"] .theme-thumb { transform: none; }
 .theme-toggle[aria-checked="false"] :is(.night, .moon), .theme-toggle[aria-checked="true"] :is(.day, .sun) { opacity: 0; }
 .menu-toggle { display: none; }
@@ -256,6 +261,7 @@ a.contact-card:hover { border-color: var(--accent); }
 }
 
 @media (max-width: 620px) {
+  .code-background { opacity: .25; }
   .container, .nav.container { width: calc(100% - 32px); }
   .section-head { margin-bottom: 34px; }
   .grid-2, .grid-3, .language-list { grid-template-columns: minmax(0, 1fr); }
