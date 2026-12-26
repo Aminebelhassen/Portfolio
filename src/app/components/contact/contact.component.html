@@ -1,0 +1,42 @@
+<!-- Les coordonnées se modifient dans src/app/profile.ts. -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{{ i18n.t('Contact') }}</span>
+      <h2>{{ i18n.t('Travaillons ensemble') }}</h2>
+      <p>{{ i18n.t('Choisissez le moyen de contact qui vous convient.') }}</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <a class="card contact-card" [href]="'mailto:' + profile.email">
+        <div class="square blue"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
+        <div><strong>{{ i18n.t('Email') }}</strong><span>{{ profile.email }}</span></div>
+      </a>
+      <a class="card contact-card" [href]="'tel:' + profile.phone.replaceAll(' ', '')">
+        <div class="square green"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
+        <div><strong>{{ i18n.t('Téléphone') }}</strong><span>{{ profile.phone }}</span></div>
+      </a>
+      <div class="card contact-card">
+        <div class="square orange"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></div>
+        <div><strong>{{ i18n.t('Localisation') }}</strong><span>{{ i18n.t(profile.location) }}</span></div>
+      </div>
+      <a class="card contact-card" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">
+        <div class="square cyan"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></div>
+        <div><strong>LinkedIn</strong><span>{{ i18n.t('Voir le profil') }}</span></div>
+      </a>
+      <a class="card contact-card" [href]="profile.github" target="_blank" rel="noopener noreferrer">
+        <div class="square purple"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></div>
+        <div><strong>GitHub</strong><span>{{ i18n.t('Voir le profil') }}</span></div>
+      </a>
+    </div>
+
+    <div class="cta reveal">
+      <h3>{{ i18n.t('Prêt à lancer votre projet ?') }}</h3>
+      <p>{{ i18n.t('Écrivez-moi pour en discuter.') }}</p>
+      <div class="buttons">
+        <a class="button button-primary" [href]="'mailto:' + profile.email"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>{{ i18n.t('Envoyer un message') }}</a>
+        <a class="button button-outline" download [attr.href]="cvHref" [attr.aria-disabled]="cvHref ? null : true" [attr.title]="cvHref ? null : profile.cvUrl"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>{{ i18n.t('Télécharger CV') }}</a>
+      </div>
+    </div>
+  </div>
+</section>

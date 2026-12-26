@@ -1,0 +1,28 @@
+﻿<!-- Accueil : renseigner les champs et le lien du CV. -->
+<section class="hero" id="accueil">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="portrait-wrap">
+        <div class="portrait"><div class="portrait-inner"><img src="assets/profil.png" [attr.alt]="i18n.t('Portrait de Mohamed Amine Belhassen')" [hidden]="profileFailed" (error)="profileFailed = true"><svg [style.display]="profileFailed ? null : 'none'" viewBox="0 0 120 120" [attr.aria-label]="i18n.t('Photo de profil à compléter')" role="img"><circle cx="60" cy="40" r="24" fill="currentColor"/><path d="M17 112c2-27 20-43 43-43s41 16 43 43" fill="currentColor"/></svg></div></div>
+        <div class="availability"><span></span>{{ i18n.t('Disponible') }}</div>
+      </div>
+      <div class="hero-content">
+        <span class="hero-kicker">Full-Stack &amp; QA Engineer</span>
+        <h1>Mohamed Amine Belhassen</h1>
+        <h2>{{ i18n.t('Développeur Full-Stack & QA Engineer') }}</h2>
+        <div class="contact-line">
+          <span><svg class="icon"><use href="#i-pin"/></svg>Tunis, Tunisie</span>
+          <span><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:belhssanamin@gmail.com">belhssanamin&#64;gmail.com</a></span>
+          <span><svg class="icon"><use href="#i-phone"/></svg><a href="tel:+21625840698">+216 25 840 698</a></span>
+          <a class="social-link" href="https://www.linkedin.com/in/mohamed-amine-belhassen-7755452a4/" target="_blank" rel="noopener noreferrer" [attr.aria-label]="i18n.t('LinkedIn (nouvel onglet)')"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+          <a class="social-link" href="https://github.com/Aminebelhassen" target="_blank" rel="noopener noreferrer" [attr.aria-label]="i18n.t('GitHub (nouvel onglet)')"><svg class="icon"><use href="#i-github"/></svg></a>
+        </div>
+        <div class="buttons"><a class="button button-primary" href="mailto:belhssanamin@gmail.com">{{ i18n.t('Me contacter') }}</a><a class="button button-primary placeholder-link" href="[A compléter]" (click)="placeholderLink($event)">{{ i18n.t('Télécharger mon CV') }} <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></a><a class="button button-outline" href="#projets">{{ i18n.t('Voir mes projets') }}</a></div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#experience">{{ i18n.t('Découvrir') }} <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+  </div>
+</section>
+
+
+

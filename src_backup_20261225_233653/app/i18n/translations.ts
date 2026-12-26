@@ -1,0 +1,30 @@
+﻿// Les clés sont les libellés français ; les valeurs sont leur traduction anglaise.
+export const EN: Record<string, string> = {
+  'Navigation principale': 'Main navigation', 'Retour à l’accueil': 'Back to home',
+  'Fermer le menu': 'Close menu', 'Ouvrir le menu': 'Open menu',
+  'Activer le thème clair': 'Switch to light theme', 'Activer le thème sombre': 'Switch to dark theme',
+  'Accueil': 'Home', 'Expertise': 'Expertise', 'Projets': 'Projects', 'Expérience': 'Experience',
+  'Formation': 'Education', 'Certifications': 'Certifications', 'Projets Académiques': 'Academic Projects',
+  'Compétences': 'Skills', 'Contact': 'Contact', 'Disponible': 'Available',
+  'Développeur Full-Stack & QA Engineer': 'Full-Stack Developer & QA Engineer',
+  'Me contacter': 'Contact me', 'Télécharger mon CV': 'Download CV', 'Voir mes projets': 'See my projects',
+  'Découvrir': 'Discover', 'Mon parcours': 'My career', 'Lieu :': 'Location:', 'Équipe :': 'Team:',
+  'Voir les détails': 'View details', 'Responsabilités clés': 'Key responsibilities',
+  'Apprentissage': 'Learning', 'Établissement :': 'School:', 'Année :': 'Year:', 'Langues': 'Languages',
+  'En continu': 'Continuous learning', 'Organisme :': 'Issuer:', 'Réalisations': 'Selected work',
+  'Apprentissage en pratique': 'Learning in practice', 'Compétences Techniques': 'Technical Skills',
+  'Langages de programmation': 'Programming languages', 'Frameworks': 'Frameworks',
+  'Bases de données': 'Databases', 'CI/CD & DevOps': 'CI/CD & DevOps',
+  'Cloud & Infrastructure': 'Cloud & Infrastructure', 'QA & Testing': 'QA & Testing',
+  'Également compétent en': 'Also proficient in', 'Travaillons ensemble': 'Let’s work together',
+  'Téléphone': 'Phone', 'Localisation': 'Location', 'Nom': 'Name', 'Email': 'Email',
+  'Message': 'Message', 'Envoyer': 'Send', 'Tous droits réservés.': 'All rights reserved.',
+  'Image du projet à compléter': 'Project image to be added',
+  'Photo de profil à compléter': 'Profile photo to be added',
+  'Portrait de Mohamed Amine Belhassen': 'Portrait of Mohamed Amine Belhassen',
+  'LinkedIn (nouvel onglet)': 'LinkedIn (opens in a new tab)',
+  'GitHub (nouvel onglet)': 'GitHub (opens in a new tab)',
+  'Formulaire valide. L’envoi nécessite la connexion à un service de contact.': 'Form is valid. Sending requires a connected contact service.',
+  'Choisir la langue': 'Choose language', 'Français': 'French', 'Anglais': 'English'
+};
+

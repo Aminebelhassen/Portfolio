@@ -1,0 +1,27 @@
+<!-- Le contenu se modifie dans skills.component.ts. -->
+<section class="section-alt" id="competences">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{{ i18n.t('Expertise') }}</span>
+      <h2>{{ i18n.t('Compétences Techniques') }}</h2>
+      <p>{{ i18n.t('Les outils et technologies avec lesquels je travaille.') }}</p>
+    </div>
+
+    <div class="grid-3">
+      @for (category of categories; track $index) {
+        <article class="card skill reveal">
+          <div class="block-title">
+            <div class="square" [class]="category.color"><svg class="icon" aria-hidden="true"><use [attr.href]="'#i-' + category.icon"/></svg></div>
+            <h3>{{ i18n.t(category.title) }}</h3>
+          </div>
+          <div class="tags">@for (skill of category.skills; track $index) { <span class="tag">{{ skill }}</span> }</div>
+        </article>
+      }
+    </div>
+
+    <div class="other-skills reveal">
+      <h3>{{ i18n.t('Également compétent en') }}</h3>
+      <div class="tags">@for (skill of otherSkills; track $index) { <span class="tag">{{ i18n.t(skill) }}</span> }</div>
+    </div>
+  </div>
+</section>

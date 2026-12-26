@@ -1,0 +1,15 @@
+<!-- Pied de page et liens de contact. -->
+<footer class="footer">
+  <div class="container">
+    <div>
+      <p><strong>{{ profile.firstName }} {{ profile.lastName }}</strong></p>
+      <p>{{ i18n.t(profile.title) }}</p>
+    </div>
+    <div class="footer-links">
+      <a [href]="'mailto:' + profile.email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{ profile.email }}</a>
+      <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" [attr.aria-label]="i18n.t('LinkedIn (nouvel onglet)')"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a [href]="profile.github" target="_blank" rel="noopener noreferrer" [attr.aria-label]="i18n.t('GitHub (nouvel onglet)')"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    </div>
+    <p class="copyright">© 2026 {{ profile.firstName }} {{ profile.lastName }}. {{ i18n.t('Tous droits réservés.') }}</p>
+  </div>
+</footer>

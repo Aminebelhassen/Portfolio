@@ -1,0 +1,37 @@
+<!-- Accueil : les textes se modifient dans src/app/profile.ts. -->
+<section class="hero" id="accueil">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <div class="portrait-inner">
+            <img src="assets/profil.png" [attr.alt]="i18n.t('Portrait de Mohamed Amine Belhassen')" [hidden]="profileFailed" (error)="profileFailed = true">
+            <svg [style.display]="profileFailed ? null : 'none'" viewBox="0 0 120 120" [attr.aria-label]="i18n.t('Photo de profil à compléter')" role="img"><circle cx="60" cy="40" r="24" fill="currentColor"/><path d="M17 112c2-27 20-43 43-43s41 16 43 43" fill="currentColor"/></svg>
+          </div>
+        </div>
+        <div class="availability"><span></span>{{ i18n.t('Disponible') }}</div>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-kicker" [attr.aria-hidden]="profile.experienceBadge ? null : true">{{ i18n.t(profile.experienceBadge) }}</span>
+        <h1>{{ profile.firstName }} <span class="gradient-text">{{ profile.lastName }}</span></h1>
+        <p class="hero-title">{{ i18n.t(profile.title) }}</p>
+        <p class="hero-description">{{ i18n.t(profile.description) }}</p>
+
+        <div class="contact-line">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ i18n.t(profile.location) }}</span>
+          <a [href]="'mailto:' + profile.email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{ profile.email }}</a>
+          <a [href]="'tel:' + profile.phone.replaceAll(' ', '')"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{ profile.phone }}</a>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" [attr.aria-label]="i18n.t('LinkedIn (nouvel onglet)')"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a [href]="profile.github" target="_blank" rel="noopener noreferrer" [attr.aria-label]="i18n.t('GitHub (nouvel onglet)')"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+
+        <div class="buttons">
+          <a class="button button-primary" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{ i18n.t('Me contacter') }}</a>
+          <a class="button button-outline" download [attr.href]="cvHref" [attr.aria-disabled]="cvHref ? null : true" [attr.title]="cvHref ? null : profile.cvUrl"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>{{ i18n.t('Télécharger CV') }}</a>
+          <a class="button button-outline" href="#projets"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>{{ i18n.t('Voir mes projets') }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

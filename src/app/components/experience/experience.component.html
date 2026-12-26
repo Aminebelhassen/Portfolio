@@ -1,0 +1,43 @@
+<!-- Le contenu se modifie dans experience.component.ts. -->
+<section id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{{ i18n.t('Mon parcours') }}</span>
+      <h2>{{ i18n.t('Expérience') }}</h2>
+      <p>{{ i18n.t('Mes postes, mes missions et les technologies utilisées.') }}</p>
+    </div>
+
+    <div class="timeline">
+      @for (job of experiences; track $index) {
+        <article class="experience reveal">
+          <div class="square timeline-icon" [class]="job.color"><svg class="icon" aria-hidden="true"><use [attr.href]="'#i-' + job.icon"/></svg></div>
+          <div class="card">
+            <div class="experience-top">
+              <div>
+                <h3>{{ i18n.t(job.role) }}</h3>
+                <p class="company">{{ job.company }}</p>
+              </div>
+              <div class="period">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>{{ i18n.t('Dates :') }} {{ i18n.t(job.dates) }}</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>{{ i18n.t('Durée :') }} {{ i18n.t(job.duration) }}</span>
+              </div>
+            </div>
+            <div class="meta">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ i18n.t('Lieu :') }} {{ i18n.t(job.location) }}</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>{{ i18n.t('Équipe :') }} {{ i18n.t(job.team) }}</span>
+            </div>
+            <details>
+              <summary>{{ i18n.t('Voir les détails') }}<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <h4>{{ i18n.t('Description') }}</h4>
+              <p>{{ i18n.t(job.description) }}</p>
+              <h4>{{ i18n.t('Responsabilités clés') }}</h4>
+              <ul>@for (item of job.responsibilities; track $index) { <li>{{ i18n.t(item) }}</li> }</ul>
+              <h4>{{ i18n.t('Technologies') }}</h4>
+              <div class="tags">@for (tech of job.technologies; track $index) { <span class="tag">{{ tech }}</span> }</div>
+            </details>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

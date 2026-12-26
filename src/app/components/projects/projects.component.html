@@ -1,0 +1,29 @@
+<!-- Le contenu se modifie dans projects.component.ts. -->
+<section class="section-alt" id="projets">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{{ i18n.t('Réalisations') }}</span>
+      <h2>{{ i18n.t('Projets') }}</h2>
+      <p>{{ i18n.t('Une sélection de mes réalisations.') }}</p>
+    </div>
+
+    <div class="grid-3">
+      @for (project of projects; track $index) {
+        <article class="card project reveal">
+          <div class="block-title">
+            <div class="square" [class]="project.color"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div>
+            <div>
+              <h3>{{ i18n.t(project.title) }}</h3>
+            </div>
+          </div>
+          <p class="project-description">{{ i18n.t(project.description) }}</p>
+          <div class="tags">@for (tech of project.technologies; track $index) { <span class="tag">{{ tech }}</span> }</div>
+          <div class="project-links">
+            <a [attr.href]="activeUrl(project.demo)" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>{{ i18n.t('Démo') }}@if (!activeUrl(project.demo)) { {{ project.demo }} }</a>
+            <a [attr.href]="activeUrl(project.github)" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub@if (!activeUrl(project.github)) { {{ project.github }} }</a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

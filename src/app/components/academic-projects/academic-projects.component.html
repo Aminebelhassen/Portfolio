@@ -1,0 +1,30 @@
+<!-- Le contenu se modifie dans academic-projects.component.ts. -->
+<section id="projets-academiques">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{{ i18n.t('Apprentissage en pratique') }}</span>
+      <h2>{{ i18n.t('Projets Académiques') }}</h2>
+      <p>{{ i18n.t('Les projets réalisés pendant mes études.') }}</p>
+    </div>
+
+    <div class="grid-3">
+      @for (project of projects; track $index) {
+        <article class="card project reveal">
+          <div class="block-title">
+            <div class="square" [class]="project.color"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></div>
+            <div>
+              <h3>{{ i18n.t(project.title) }}</h3>
+              <p>{{ i18n.t('Année :') }} {{ project.year }}</p>
+            </div>
+          </div>
+          <p class="project-description">{{ i18n.t(project.description) }}</p>
+          <div class="tags">@for (tech of project.technologies; track $index) { <span class="tag">{{ tech }}</span> }</div>
+          <div class="project-links">
+            <a [attr.href]="activeUrl(project.demo)" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>{{ i18n.t('Démo') }}@if (!activeUrl(project.demo)) { {{ project.demo }} }</a>
+            <a [attr.href]="activeUrl(project.github)" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub@if (!activeUrl(project.github)) { {{ project.github }} }</a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

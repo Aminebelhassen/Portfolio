@@ -1,0 +1,31 @@
+<!-- Le contenu se modifie dans certifications.component.ts. -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{{ i18n.t('En continu') }}</span>
+      <h2>{{ i18n.t('Certifications') }}</h2>
+      <p>{{ i18n.t('Les certifications qui complètent mon parcours.') }}</p>
+    </div>
+
+    <div class="grid-3">
+      @for (cert of certifications; track $index) {
+        <article class="card info-card reveal">
+          <div class="square" [class]="cert.color"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></div>
+          <div>
+            <h3>{{ i18n.t(cert.title) }}</h3>
+            <p>{{ i18n.t('Organisme :') }} {{ cert.issuer }}</p>
+            <p>{{ i18n.t('Année :') }} {{ cert.year }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="card info-card learning reveal">
+      <div class="square green"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
+      <div>
+        <h3>{{ i18n.t('Formation continue') }}</h3>
+        <p>{{ i18n.t(continuousLearning) }}</p>
+      </div>
+    </div>
+  </div>
+</section>
