@@ -211,6 +211,10 @@ app-cv-menu { position: relative; display: block; }
 
 /* ===== 9. Compétences ===== */
 .skill .tags { margin-top: 18px; }
+.skill .tag, .other-skills .tag { display: inline-flex; align-items: center; gap: 7px; }
+.tag img, .tag .icon, .mono-logo { flex: none; width: 18px; height: 18px; }
+.tag img { object-fit: contain; }
+.mono-logo { background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 .other-skills { margin-top: 40px; text-align: center; }
 .other-skills h3 { margin-bottom: 14px; }
 .other-skills .tags { justify-content: center; }

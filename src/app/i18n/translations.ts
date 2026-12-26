@@ -74,7 +74,7 @@ export const EN: Record<string, string> = {
   'DevOps et outils': 'DevOps and Tools',
   'Mes diplômes et les langues que je pratique.': 'My degrees and the languages I speak.',
   'Niveau :': 'Level:',
-  'Langages de programmation': 'Programming languages',
+  'Langages de programmation': 'Programming languages', 'IA & Data': 'AI & Data',
   'Frameworks': 'Frameworks',
   'Bases de données': 'Databases',
   'CI/CD & DevOps': 'CI/CD & DevOps',
