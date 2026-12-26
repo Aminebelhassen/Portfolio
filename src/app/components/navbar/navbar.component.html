@@ -12,9 +12,14 @@
       <a href="#competences">{{ i18n.t('Compétences') }}</a>
       <a href="#contact">{{ i18n.t('Contact') }}</a>
       <app-cv-menu [compact]="true" />
-      <button type="button" class="theme-toggle" (click)="toggleTheme()"
-        [attr.aria-label]="i18n.t(isDark ? 'Activer le thème clair' : 'Activer le thème sombre')">
-        {{ isDark ? '☀️' : '🌙' }}
+      <button type="button" class="theme-toggle" role="switch" (click)="toggleTheme()"
+        [attr.aria-checked]="isDark" [attr.aria-label]="i18n.t('Mode sombre')">
+        <span class="theme-label day">{{ i18n.t('MODE JOUR') }}</span>
+        <span class="theme-label night">{{ i18n.t('MODE NUIT') }}</span>
+        <span class="theme-thumb">
+          <svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </span>
       </button>
     </div>
 

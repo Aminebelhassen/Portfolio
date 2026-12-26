@@ -2,7 +2,7 @@
 export const EN: Record<string, string> = {
   'Navigation principale': 'Main navigation', 'Retour à l’accueil': 'Back to home',
   'Fermer le menu': 'Close menu', 'Ouvrir le menu': 'Open menu',
-  'Activer le thème clair': 'Switch to light theme', 'Activer le thème sombre': 'Switch to dark theme',
+  'Mode sombre': 'Dark mode', 'MODE JOUR': 'DAY MODE', 'MODE NUIT': 'NIGHT MODE',
   'Accueil': 'Home', 'Expertise': 'Expertise', 'Projets': 'Projects', 'Expérience': 'Experience',
   'Formation': 'Education', 'Certifications': 'Certifications', 'Projets Académiques': 'Academic Projects',
   'Compétences': 'Skills', 'Contact': 'Contact', 'Disponible': 'Available',

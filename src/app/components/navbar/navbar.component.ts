@@ -43,8 +43,8 @@ export class NavbarComponent {
 
   // Une méthode void : "menuOpen = false" dans le template annulerait le clic sur les liens.
   closeMenu(event: Event): void {
-    // Le bouton CV ouvre son propre menu : la navigation mobile doit rester ouverte.
-    if ((event.target as Element).closest('.cv-toggle')) return;
+    // Le bouton CV et l'interrupteur de thème laissent la navigation mobile ouverte.
+    if ((event.target as Element).closest('.cv-toggle, .theme-toggle')) return;
     this.menuOpen = false;
   }
 
