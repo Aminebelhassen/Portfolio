@@ -104,8 +104,16 @@ section { padding: 92px 0; }
 .button .icon { width: 17px; height: 17px; }
 .button-primary { background: var(--sky); border-color: var(--sky); color: #08213a; }
 .button-primary:hover { background: #7dd3fc; }
-.button-outline { border-color: #7189a5; color: #fff; }
+.button-outline { background: transparent; border-color: #7189a5; color: #fff; }
 .button-outline:hover { background: rgba(255, 255, 255, .08); }
+
+/* Menu de téléchargement du CV */
+app-cv-menu { position: relative; display: block; }
+.cv-toggle .chevron { width: 15px; height: 15px; transition: transform .2s; }
+.cv-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.cv-options { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; min-width: 100%; padding: 5px; background: var(--surface); border: 1px solid var(--control-line); border-radius: 9px; box-shadow: 0 10px 24px rgba(4, 12, 28, .22); text-align: left; }
+.cv-options a, .nav-links .cv-options a { display: block; padding: 9px 13px; border-radius: 6px; color: var(--ink); font-size: .88rem; font-weight: 600; }
+.cv-options a:hover, .nav-links .cv-options a:hover { background: var(--control-hover); color: var(--ink); }
 
 /* ===== 4. Navigation ===== */
 .header { position: sticky; top: 0; z-index: 20; background: var(--header-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
@@ -116,8 +124,8 @@ section { padding: 92px 0; }
 .nav-links { display: flex; align-items: center; gap: 20px; margin-left: auto; }
 .nav-links a { color: var(--muted); font-size: .84rem; font-weight: 600; white-space: nowrap; transition: color .2s; }
 .nav-links a:hover { color: var(--accent); }
-.nav-links .nav-cta { padding: 6px 13px; border-radius: 8px; background: var(--sky); color: #08213a; }
-.nav-links .nav-cta:hover { color: #08213a; }
+.nav-cta { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 12px; border: 0; border-radius: 8px; background: var(--sky); color: #08213a; font-size: .84rem; font-weight: 700; }
+.nav-cta:hover { background: #7dd3fc; }
 
 .theme-toggle, .menu-toggle { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--control-line); border-radius: 8px; background: transparent; color: var(--ink); }
 .theme-toggle:hover, .menu-toggle:hover { background: var(--control-hover); }
@@ -140,8 +148,7 @@ section { padding: 92px 0; }
 .availability { position: absolute; right: 0; bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px; background: #fff; color: #17734e; box-shadow: 0 8px 22px rgba(4, 12, 28, .3); font-size: .82rem; font-weight: 700; }
 .availability span { width: 8px; height: 8px; border-radius: 50%; background: #2bbd82; }
 
-/* Dimensions minimales : la forme du badge reste visible tant que son texte est vide. */
-.hero-kicker { display: inline-flex; align-items: center; min-width: 170px; min-height: 38px; margin-bottom: 18px; padding: 6px 15px; border: 1px solid rgba(88, 198, 236, .35); border-radius: 999px; background: rgba(53, 184, 237, .08); color: #6adbf1; font-size: .95rem; font-weight: 600; }
+.hero-kicker { display: inline-flex; align-items: center; margin-bottom: 18px; padding: 6px 15px; border: 1px solid rgba(88, 198, 236, .35); border-radius: 999px; background: rgba(53, 184, 237, .08); color: #6adbf1; font-size: .95rem; font-weight: 600; }
 .hero h1 { margin-bottom: 12px; font-size: clamp(2.4rem, 5.4vw, 3.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
 .gradient-text { display: inline-block; padding-bottom: .06em; background: linear-gradient(90deg, #5b9bff, #4bd9ee); background-clip: text; -webkit-background-clip: text; color: transparent; }
 .hero-title { margin-bottom: 16px; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; }
@@ -224,7 +231,9 @@ a.contact-card:hover { border-color: var(--accent); }
   .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100vh - 72px); margin: 0; padding: 12px 24px 24px; overflow: auto; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 24px rgba(0, 0, 0, .12); }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 10px 0; font-size: .95rem; }
-  .nav-links .nav-cta { margin: 8px 0 12px; padding: 10px; text-align: center; }
+  .nav-links app-cv-menu { margin: 8px 0 12px; }
+  .nav-cta { width: 100%; padding: 11px; font-size: .95rem; }
+  .nav-links .cv-options { position: static; margin-top: 6px; box-shadow: none; }
 }
 
 @media (max-width: 960px) {
@@ -244,7 +253,7 @@ a.contact-card:hover { border-color: var(--accent); }
   .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .contact-card { flex-basis: 100%; }
   .card { padding: 20px; }
-  .button { width: 100%; }
+  .button, .buttons app-cv-menu { width: 100%; }
   .cta { padding: 36px 20px; }
   .timeline::before { left: 17px; }
   .experience { padding-left: 48px; }

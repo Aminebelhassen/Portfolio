@@ -1,6 +1,6 @@
 // Informations partagées par l'accueil, la navigation, le contact et le pied de page.
 export const PROFILE = {
-  // Badge au-dessus du nom : écrire ici la durée d'expérience. Vide pour l'instant.
+  // Badge au-dessus du nom : écrire ici la durée d'expérience. Masqué tant qu'il est vide.
   experienceBadge: '',
 
   firstName: 'Mohamed Amine',
@@ -11,7 +11,7 @@ export const PROFILE = {
   email: 'belhssanamin@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mohamed-amine-belhassen-7755452a4/',
   github: 'https://github.com/Aminebelhassen',
-  // Fichiers de public/CV : respecter la casse, sans "/" au début (base-href /portfolio/).
+  // Fichiers de public/CV : respecter la casse, sans "/" au début (base-href /Portfolio/).
   cvFr: 'assets/CV/CV_Amine_FR.pdf',
   cvEn: 'assets/CV/CV_Amine_EN.pdf'
 };

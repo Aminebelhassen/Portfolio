@@ -2,7 +2,7 @@
   <nav class="nav container" [attr.aria-label]="i18n.t('Navigation principale')">
     <a class="brand" href="#accueil">MAB<span>.</span></a>
 
-    <div class="nav-links" [class.open]="menuOpen" (click)="closeMenu()">
+    <div class="nav-links" [class.open]="menuOpen" (click)="closeMenu($event)">
       <a href="#accueil">{{ i18n.t('Accueil') }}</a>
       <a href="#experience">{{ i18n.t('Expérience') }}</a>
       <a href="#formation">{{ i18n.t('Formation') }}</a>
@@ -11,7 +11,7 @@
       @if (hasAcademicProjects) { <a href="#projets-academiques">{{ i18n.t('Projets Académiques') }}</a> }
       <a href="#competences">{{ i18n.t('Compétences') }}</a>
       <a href="#contact">{{ i18n.t('Contact') }}</a>
-      <a class="nav-cta" [href]="i18n.lang() === 'fr' ? profile.cvFr : profile.cvEn" target="_blank" rel="noopener">CV</a>
+      <app-cv-menu [compact]="true" />
       <button type="button" class="theme-toggle" (click)="toggleTheme()"
         [attr.aria-label]="i18n.t(isDark ? 'Activer le thème clair' : 'Activer le thème sombre')">
         {{ isDark ? '☀️' : '🌙' }}
@@ -19,7 +19,7 @@
     </div>
 
     <div class="language-select" [attr.aria-label]="i18n.t('Choisir la langue')">
-      <button type="button" class="active" (click)="toggleLang($event)">
+      <button type="button" class="active" (click)="langOpen = !langOpen">
         <img [src]="flag(i18n.lang())" alt="">{{ i18n.lang().toUpperCase() }} ▾
       </button>
       <button type="button" class="lang-option" *ngIf="langOpen" (click)="changeLang()">

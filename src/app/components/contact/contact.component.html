@@ -31,8 +31,7 @@
       <p>{{ i18n.t('Écrivez-moi pour en discuter.') }}</p>
       <div class="buttons">
         <a class="button button-primary" [href]="'mailto:' + profile.email"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>{{ i18n.t('Envoyer un message') }}</a>
-        <a class="button button-outline" [href]="profile.cvFr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>CV Français</a>
-        <a class="button button-outline" [href]="profile.cvEn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>CV English</a>
+        <app-cv-menu />
       </div>
     </div>
   </div>

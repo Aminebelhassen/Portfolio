@@ -6,7 +6,7 @@ export const EN: Record<string, string> = {
   'Accueil': 'Home', 'Expertise': 'Expertise', 'Projets': 'Projects', 'Expérience': 'Experience',
   'Formation': 'Education', 'Certifications': 'Certifications', 'Projets Académiques': 'Academic Projects',
   'Compétences': 'Skills', 'Contact': 'Contact', 'Disponible': 'Available',
-  'Me contacter': 'Contact me', 'Voir mes projets': 'See my projects',
+  'Me contacter': 'Contact me', 'Télécharger CV': 'Download CV', 'Voir mes projets': 'See my projects',
   'Mon parcours': 'My career', 'Lieu :': 'Location:', 'Équipe :': 'Team:',
   'Voir les détails': 'View details', 'Responsabilités clés': 'Key responsibilities',
   'Apprentissage': 'Learning', 'Établissement :': 'School:', 'Année :': 'Year:', 'Langues': 'Languages',

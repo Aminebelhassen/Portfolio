@@ -1,0 +1,11 @@
+<button type="button" class="cv-toggle" [class]="compact ? 'nav-cta' : 'button button-outline'" (click)="open = !open"
+  [attr.aria-expanded]="open" [attr.aria-label]="compact ? i18n.t('Télécharger CV') : null">
+  @if (!compact) { <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> }
+  {{ compact ? 'CV' : i18n.t('Télécharger CV') }}
+  <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+</button>
+<!-- Masqué et non supprimé : le lien doit rester dans la page pendant le clic. -->
+<div class="cv-options" [hidden]="!open">
+  <a [href]="profile.cvFr" download lang="fr" (click)="close()">Français</a>
+  <a [href]="profile.cvEn" download lang="en" (click)="close()">English</a>
+</div>

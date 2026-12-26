@@ -14,7 +14,7 @@ npx ng serve
 Ouvrez l’adresse locale indiquée par Angular. La compilation de production utilise :
 
 ```bash
-npx ng build --configuration production --base-href /portfolio/
+npx ng build --configuration production --base-href /Portfolio/
 ```
 
 `npm run build:pages` lance cette compilation puis copie `index.html` vers `404.html` dans `dist/portfolio/browser`. La page utilise des ancres et ne nécessite pas de routeur.
@@ -33,10 +33,9 @@ Le fichier est `public/profil.png`. Angular copie `public/` vers `/assets/` ; le
 
 ## Déployer sur GitHub Pages
 
-1. Créez un dépôt public nommé exactement `portfolio`.
+1. Créez un dépôt public nommé exactement `Portfolio`.
 2. Envoyez le projet, y compris `package-lock.json`, sur la branche `main`.
-3. Dans **Settings → Pages → Build and deployment**, choisissez **GitHub Actions** comme source.
-4. Chaque push sur `main` lance `.github/workflows/deploy.yml`. Vérifiez son résultat dans **Actions**. Le site est servi sous `https://<username>.github.io/portfolio/`, d’où `--base-href /portfolio/` ; les chemins d’assets ne doivent pas commencer par `/`.
+3. Lancez `npx ng deploy --base-href=/Portfolio/` : `angular-cli-ghpages` publie le site compilé sur la branche `gh-pages`, à choisir dans **Settings → Pages**. Le site est servi sous `https://<username>.github.io/Portfolio/`, d’où `--base-href /Portfolio/` ; les chemins d’assets ne doivent pas commencer par `/`.
 
 Le bouton « Envoyer un message » ouvre la messagerie du visiteur.
 

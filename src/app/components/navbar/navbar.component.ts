@@ -1,18 +1,17 @@
 import { Component, HostListener, inject } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { I18nService } from '../../i18n/i18n.service';
-import { PROFILE } from '../../profile';
+import { CvMenuComponent } from '../cv-menu/cv-menu.component';
 import { ACADEMIC_PROJECTS, PROJECTS } from '../../projects.data';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [NgIf],
+  imports: [NgIf, CvMenuComponent],
   templateUrl: './navbar.component.html',
 })
 export class NavbarComponent {
   readonly i18n = inject(I18nService);
-  readonly profile = PROFILE;
   readonly hasProjects = PROJECTS.length > 0;
   readonly hasAcademicProjects = ACADEMIC_PROJECTS.length > 0;
   isDark = true;
@@ -33,23 +32,20 @@ export class NavbarComponent {
     return `assets/flag-${lang}.png`;
   }
 
-  toggleLang(event: Event): void {
-    event.stopPropagation();
-    this.langOpen = !this.langOpen;
-  }
-
   changeLang(): void {
     this.i18n.setLanguage(this.otherLang);
     this.langOpen = false;
   }
 
-  @HostListener('document:click')
-  closeLang(): void {
-    this.langOpen = false;
+  @HostListener('document:pointerdown', ['$event'])
+  closeLang(event: Event): void {
+    if (!(event.target as Element).closest('.language-select')) this.langOpen = false;
   }
 
   // Une méthode void : "menuOpen = false" dans le template annulerait le clic sur les liens.
-  closeMenu(): void {
+  closeMenu(event: Event): void {
+    // Le bouton CV ouvre son propre menu : la navigation mobile doit rester ouverte.
+    if ((event.target as Element).closest('.cv-toggle')) return;
     this.menuOpen = false;
   }
 
